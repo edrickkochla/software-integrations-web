@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#06070A" />
+    <script>
+      (() => {
+        try {
+          const themeKey = "si-theme";
+          const designKey = "si-design-language";
+          const designs = ["modern", "minimal", "retro", "classic", "playful", "cyber"];
+          const stored = localStorage.getItem(themeKey);
+          const light =
+            stored === "light" ||
+            (!stored && matchMedia("(prefers-color-scheme: light)").matches);
+          const design = localStorage.getItem(designKey);
+          document.documentElement.classList.toggle("light", light);
+          document.documentElement.dataset.design = designs.includes(design)
+            ? design
+            : "modern";
+          document.documentElement.style.colorScheme = light ? "light" : "dark";
+          document
+            .querySelector('meta[name="theme-color"]')
+            ?.setAttribute("content", light ? "#FAFAF8" : "#06070A");
+        } catch {
+          document.documentElement.style.colorScheme = "dark";
+          document.documentElement.dataset.design = "modern";
+        }
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&family=Instrument+Serif:ital@0;1&family=Playfair+Display:ital,wght@0,400;0,600;0,800;1,500&family=Monoton&family=Poppins:wght@500;600;700;800&family=Orbitron:wght@500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <title>Software Integrations — Cape Town Software Studio</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
